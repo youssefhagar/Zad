@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0+5
+- Lint: `use_null_aware_elements` in `zad_widgets.dart`.
+- Notification-plugin init failure no longer blocks app start.
+- Widget tests made robust (tab taps by destination, specific loading-state assertions).
+- CI: Flutter pinned to 3.50.4, Android platform 37 and NDK installed, debug APK uploaded with `actions/upload-artifact@v4`.
+
 ## 0.1.0+4
 - Lint: braces added to all flow-control statements reported by flutter_lints; no behaviour change.
 

@@ -3,8 +3,15 @@
 // bundled assets and all app/core logic are the real ones.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:zad/core/widgets/zad_widgets.dart';
 
 import 'harness.dart';
+
+/// Opens bottom-navigation destination [index] (0 Home, 1 Prayer, 2 Quran, 3 Calendar, 4 More).
+Future<void> tapTab(WidgetTester t, int index) async {
+  await t.tap(find.byType(NavigationDestination).at(index));
+  await t.pumpAndSettle();
+}
 
 void main() {
   testWidgets(
@@ -59,9 +66,9 @@ void main() {
       await s.setOnboarded();
       await t.pumpWidget(appFor(s));
       await t.pumpAndSettle();
-      await t.tap(find.byIcon(Icons.access_time));
-      await t.pumpAndSettle();
+      await tapTab(t, 1);
       expect(t.takeException(), isNull);
+      expect(find.byType(NavigationBar), findsOneWidget);
     },
   );
 
@@ -70,22 +77,16 @@ void main() {
     await s.setOnboarded();
     await t.pumpWidget(appFor(s));
     await t.pumpAndSettle();
-    for (final icon in [
-      Icons.access_time,
-      Icons.menu_book_outlined,
-      Icons.calendar_month_outlined,
-      Icons.grid_view_outlined,
-      Icons.home_outlined,
-    ]) {
-      await t.tap(find.byIcon(icon).last);
-      await t.pumpAndSettle();
-      expect(t.takeException(), isNull);
+    for (final i in [1, 2, 3, 4, 0]) {
+      await tapTab(t, i);
+      expect(t.takeException(), isNull, reason: 'tab $i');
     }
   });
 
   testWidgets('erasing all data resets onboarding flag', (t) async {
     final s = await makeState();
     await s.setOnboarded();
+    expect(s.onboarded, isTrue);
     await s.eraseAll();
     expect(s.onboarded, isFalse);
   });
@@ -97,11 +98,13 @@ void main() {
       await s.setOnboarded();
       await t.pumpWidget(appFor(s));
       await t.pumpAndSettle();
-      // Not opened yet: no Quran spinner anywhere, nothing loading in the background.
-      expect(find.byType(CircularProgressIndicator), findsNothing);
-      await t.tap(find.byIcon(Icons.menu_book_outlined));
-      await t.pumpAndSettle();
-      expect(find.byType(CircularProgressIndicator), findsNothing);
+      // Not opened yet: the Quran loading state does not exist.
+      expect(find.byType(LoadingState), findsNothing);
+      expect(find.text('السور'), findsNothing);
+      await tapTab(t, 2);
+      expect(find.byType(LoadingState), findsNothing);
+      expect(find.byType(TabBar), findsOneWidget);
+      expect(find.text('السور'), findsOneWidget);
       expect(t.takeException(), isNull);
     },
   );

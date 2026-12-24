@@ -13,3 +13,8 @@
 
 ## Update 0.1.0+2 (after first CI run)
 CI exposed problems my local checks could not see: `packages/zad_core/pubspec.yaml` still had the stale name `fasting_engine`; two tests used matchers that only existed in my local test stand-in (`throwsPrayer`, `lessThanOrEqual`) and now use the real `throwsA(isA<PrayerCalculationException>())` and `lessThanOrEqualTo`. The core tests were then analysed with `dart analyze` against the real `test_api`/`matcher` sources (no issues) and the logic was re-run on the stand-in (69/69). The real `dart test` runner has still **not** been executed by me.
+
+## Update 0.1.0+4
+- GitHub Actions (reported by the project owner, not run by me): the `zad_core` job passes with the real `dart pub get`, format check, `dart analyze` and `dart test`. The Flutter job previously failed at `flutter analyze` on lint infos, fixed in 0.1.0+3/+4.
+- App analysis now runs against the real sources of all plugins (not stubs): no issues. A probe confirmed wrong plugin calls are detected.
+- Widget tests: tab navigation uses the `NavigationDestination` widgets (not icons that can appear twice), and the Quran test asserts the loading state is absent before and after opening the tab. Still not executed by me.

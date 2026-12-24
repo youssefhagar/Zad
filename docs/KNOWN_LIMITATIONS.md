@@ -12,3 +12,5 @@
 - No database migrations yet (key-value JSON).
 - Arabic text rendering with the bundled fonts has not been visually checked.
 - Accessibility (TalkBack, large text) is designed for but untested.
+- `flutter_compass` 0.8.1 is old (last release 2024) and its Android `build.gradle` uses legacy settings (`lintOptions`, a `gradle:4.1.1` buildscript classpath). geolocator_android uses the same legacy pattern and supports AGP 9, so it is expected to build, but this is unverified. If the Android build fails inside `:flutter_compass`, vendor the plugin under `packages/` with a modernised `build.gradle`, or replace it with a sensors-based heading computed in Dart.
+- `android.newDsl=false` and `android.builtInKotlin=false` are copied from Flutter 3.50's app template.

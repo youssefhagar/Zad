@@ -35,7 +35,12 @@ class _BootstrapState extends State<Bootstrap> {
     try {
       final store = await PrefsStore.open();
       final s = await AppState.open(store);
-      await s.notifications.init();
+      try {
+        await s.notifications.init();
+      } catch (_) {
+        // Reminders are optional: a notification-plugin failure must not stop the app opening.
+        // reschedule() below records the failure for the notification settings screen.
+      }
       // Re-plan on every launch so reminders extend past the previous horizon.
       s.reschedule();
       if (mounted) setState(() => _state = s);
