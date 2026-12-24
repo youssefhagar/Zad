@@ -109,13 +109,13 @@ class PrayerTimes {
   final DateTime fajr, sunrise, dhuhr, asr, maghrib, isha;
 
   DateTime at(Prayer p) => switch (p) {
-        Prayer.fajr => fajr,
-        Prayer.sunrise => sunrise,
-        Prayer.dhuhr => dhuhr,
-        Prayer.asr => asr,
-        Prayer.maghrib => maghrib,
-        Prayer.isha => isha,
-      };
+    Prayer.fajr => fajr,
+    Prayer.sunrise => sunrise,
+    Prayer.dhuhr => dhuhr,
+    Prayer.asr => asr,
+    Prayer.maghrib => maghrib,
+    Prayer.isha => isha,
+  };
 
   /// First prayer strictly after [now], or null when [now] is past Isha.
   Prayer? next(DateTime now) {
@@ -173,7 +173,8 @@ class PrayerTimes {
     );
     final night = tomorrowSunrise.difference(sunset).inMilliseconds / 1000;
 
-    final rule = settings.highLatitudeRule ??
+    final rule =
+        settings.highLatitudeRule ??
         (latitude > 48
             ? HighLatitudeRule.seventhOfTheNight
             : HighLatitudeRule.middleOfTheNight);
@@ -193,8 +194,9 @@ class PrayerTimes {
       fajrRaw = null;
     }
     final safeFajr = addSec(sunrise, -(fPortion * night));
-    final fajr =
-        (fajrRaw == null || safeFajr.isAfter(fajrRaw)) ? safeFajr : fajrRaw;
+    final fajr = (fajrRaw == null || safeFajr.isAfter(fajrRaw))
+        ? safeFajr
+        : fajrRaw;
 
     DateTime isha;
     if (spec.ishaInterval > 0) {

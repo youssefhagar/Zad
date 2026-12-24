@@ -224,8 +224,9 @@ class NotificationPlanner {
             add(
               NotifCategory.suhoor,
               's',
-              local(times.fajr)
-                  .subtract(Duration(minutes: config.suhoorMinutesBeforeFajr)),
+              local(
+                times.fajr,
+              ).subtract(Duration(minutes: config.suhoorMinutesBeforeFajr)),
               off,
               arabic ? 'وقت السحور' : 'Suhoor time',
               arabic

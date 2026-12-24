@@ -420,8 +420,9 @@ class _Cell extends StatelessWidget {
               ),
               Text(
                 f.digits(small),
-                style: Theme.of(context).textTheme.labelSmall
-                    ?.copyWith(color: cs.onSurfaceVariant),
+                style: Theme.of(
+                  context,
+                ).textTheme.labelSmall?.copyWith(color: cs.onSurfaceVariant),
               ),
               const SizedBox(height: 2),
               Container(

@@ -111,9 +111,9 @@ class FastingCalendarEngine {
 
   /// Days from [from] (inclusive) that qualify for a voluntary reminder.
   List<FastingDay> upcoming(DateTime from, {int days = 60}) => [
-        for (var i = 0; i < days; i++)
-          evaluate(DateTime.utc(from.year, from.month, from.day + i)),
-      ].where((d) => d.shouldRemindVoluntary).toList();
+    for (var i = 0; i < days; i++)
+      evaluate(DateTime.utc(from.year, from.month, from.day + i)),
+  ].where((d) => d.shouldRemindVoluntary).toList();
 
   Prohibition? _prohibition(HijriDate h) {
     if (h.month == 10 && h.day == 1) return Prohibition.eidAlFitr;
@@ -156,9 +156,9 @@ class FastingCalendarEngine {
   }
 
   Set<FastingNote> _notes(HijriDate h) => {
-        if (h.month == 12 && h.day >= 11 && h.day <= 13)
-          FastingNote.tashreeqPilgrimException,
-        if (h.month == 12 && h.day == 9) FastingNote.arafahNotForPilgrim,
-        if (h.month == 8 && h.day > 15) FastingNote.afterMidShabanDisputed,
-      };
+    if (h.month == 12 && h.day >= 11 && h.day <= 13)
+      FastingNote.tashreeqPilgrimException,
+    if (h.month == 12 && h.day == 9) FastingNote.arafahNotForPilgrim,
+    if (h.month == 8 && h.day > 15) FastingNote.afterMidShabanDisputed,
+  };
 }

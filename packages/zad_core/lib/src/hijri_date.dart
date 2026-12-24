@@ -18,7 +18,8 @@ class HijriDate {
   /// Hijri date is one day ahead of the calculation.
   factory HijriDate.fromGregorian(DateTime date, {int adjustmentDays = 0}) {
     final utc = DateTime.utc(date.year, date.month, date.day);
-    final jdn = utc.millisecondsSinceEpoch ~/ Duration.millisecondsPerDay +
+    final jdn =
+        utc.millisecondsSinceEpoch ~/ Duration.millisecondsPerDay +
         _unixEpochJdn +
         adjustmentDays;
     final year = (30 * (jdn - _epochJdn) + 10646) ~/ 10631;

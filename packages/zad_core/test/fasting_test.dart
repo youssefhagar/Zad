@@ -150,7 +150,8 @@ void main() {
         var prev = HijriDate.fromGregorian(d(2025, 12, 1));
         for (var i = 1; i < 1100; i++) {
           final cur = HijriDate.fromGregorian(d(2025, 12, 1 + i));
-          final ok = (cur.month == prev.month &&
+          final ok =
+              (cur.month == prev.month &&
                   cur.day == prev.day + 1 &&
                   cur.year == prev.year) ||
               (cur.day == 1 &&
@@ -194,9 +195,11 @@ void main() {
 
     test('no reminder is ever produced for a prohibited day over 6 years', () {
       var day = d(2026, 1, 1);
-      for (var i = 0;
-          i < 365 * 6;
-          i++, day = day.add(const Duration(days: 1))) {
+      for (
+        var i = 0;
+        i < 365 * 6;
+        i++, day = day.add(const Duration(days: 1))
+      ) {
         final x = engine.evaluate(day);
         if (x.isProhibited) expect(x.shouldRemindVoluntary, isFalse);
       }

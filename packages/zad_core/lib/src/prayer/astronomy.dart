@@ -41,7 +41,8 @@ class SolarCoordinates {
     );
     final m = unwind(357.52911 + 35999.05029 * t - 0.0001537 * t * t);
     final mr = rad(m);
-    final center = (1.914602 - 0.004817 * t - 0.000014 * t * t) * math.sin(mr) +
+    final center =
+        (1.914602 - 0.004817 * t - 0.000014 * t * t) * math.sin(mr) +
         (0.019993 - 0.000101 * t) * math.sin(2 * mr) +
         0.000289 * math.sin(3 * mr);
     final om2 = 125.04 - 1934.136 * t;
@@ -55,15 +56,18 @@ class SolarCoordinates {
           0.000387933 * t * t -
           t * t * t / 38710000,
     );
-    final dPsi = -17.2 / 3600 * math.sin(rad(omega)) -
+    final dPsi =
+        -17.2 / 3600 * math.sin(rad(omega)) -
         1.32 / 3600 * math.sin(2 * rad(l0)) -
         0.23 / 3600 * math.sin(2 * rad(lp)) +
         0.21 / 3600 * math.sin(2 * rad(omega));
-    final dEps = 9.2 / 3600 * math.cos(rad(omega)) +
+    final dEps =
+        9.2 / 3600 * math.cos(rad(omega)) +
         0.57 / 3600 * math.cos(2 * rad(l0)) +
         0.1 / 3600 * math.cos(2 * rad(lp)) -
         0.09 / 3600 * math.cos(2 * rad(omega));
-    final eps0 = 23.439291 -
+    final eps0 =
+        23.439291 -
         0.013004167 * t -
         0.0000001639 * t * t +
         0.0000005036 * t * t * t;
@@ -120,12 +124,14 @@ class SolarTime {
   /// NaN when the sun never reaches [angle] on this day.
   double hourAngle(double angle, bool afterTransit) {
     final lw = -longitude;
-    final t1 = math.sin(rad(angle)) -
+    final t1 =
+        math.sin(rad(angle)) -
         math.sin(rad(latitude)) * math.sin(rad(solar.declination));
     final t2 = math.cos(rad(latitude)) * math.cos(rad(solar.declination));
     final h0 = deg(math.acos(t1 / t2));
-    final m =
-        afterTransit ? approxTransit + h0 / 360 : approxTransit - h0 / 360;
+    final m = afterTransit
+        ? approxTransit + h0 / 360
+        : approxTransit - h0 / 360;
     final theta = unwind(solar.apparentSiderealTime + 360.985647 * m);
     final a = unwind(
       _interpAngles(
@@ -148,7 +154,8 @@ class SolarTime {
             math.cos(rad(latitude)) * math.cos(rad(delta)) * math.cos(rad(hh)),
       ),
     );
-    final dm = (alt - angle) /
+    final dm =
+        (alt - angle) /
         (360 *
             math.cos(rad(delta)) *
             math.cos(rad(latitude)) *

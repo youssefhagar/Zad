@@ -60,16 +60,16 @@ class AdhkarItem {
 class AdhkarLibrary {
   AdhkarLibrary(this.items, this.emptyCategories);
   factory AdhkarLibrary.fromJson(Map<String, dynamic> j) => AdhkarLibrary(
-        [for (final i in (j['items'] as List)) AdhkarItem.fromJson(i)],
-        [
-          for (final c in (j['emptyCategories'] as List))
-            AdhkarCategory.values.byName(c),
-        ],
-      );
+    [for (final i in (j['items'] as List)) AdhkarItem.fromJson(i)],
+    [
+      for (final c in (j['emptyCategories'] as List))
+        AdhkarCategory.values.byName(c),
+    ],
+  );
   final List<AdhkarItem> items;
   final List<AdhkarCategory> emptyCategories;
   List<AdhkarItem> inCategory(AdhkarCategory c) => [
-        for (final i in items)
-          if (i.categories.contains(c)) i,
-      ];
+    for (final i in items)
+      if (i.categories.contains(c)) i,
+  ];
 }

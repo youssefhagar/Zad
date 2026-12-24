@@ -66,35 +66,34 @@ class SearchHit {
 
 class QuranData {
   QuranData.fromJson(Map<String, dynamic> j)
-      : _words = (j['words'] as List).cast<String>(),
-        _imlai = [for (final e in (j['rasm_imlai'] as List)) e as String?],
-        _ayahStarts = (j['ayah_starts'] as List).cast<int>(),
-        _pageStarts = (j['page_starts'] as List).cast<int>(),
-        _juzStarts = (j['juz_starts'] as List).cast<int>(),
-        _surahStarts = (j['surah_starts'] as List).cast<int>(),
-        _signs = [
-          for (final m in (j['mark_types'] as List))
-            (m as Map)['sign'] as String,
-        ],
-        _signBefore = [
-          for (final m in (j['mark_types'] as List))
-            (m as Map)['side'] == 'before',
-        ],
-        version = (j['counting'] as Map?)?['system'] == null
-            ? 'unknown'
-            : '${(j['mushaf'] as Map)['key']} ${j['format_version']} (generated ${j['generated']})',
-        surahs = [
-          for (final s in (j['surahs'] as List))
-            SurahInfo(
-              s['number'],
-              s['name_ar'],
-              s['name_en'],
-              s['revelation'] == 'makki',
-              s['ayah_count'],
-              s['first_ayah'],
-              s['has_basmalah'] == true,
-            ),
-        ] {
+    : _words = (j['words'] as List).cast<String>(),
+      _imlai = [for (final e in (j['rasm_imlai'] as List)) e as String?],
+      _ayahStarts = (j['ayah_starts'] as List).cast<int>(),
+      _pageStarts = (j['page_starts'] as List).cast<int>(),
+      _juzStarts = (j['juz_starts'] as List).cast<int>(),
+      _surahStarts = (j['surah_starts'] as List).cast<int>(),
+      _signs = [
+        for (final m in (j['mark_types'] as List)) (m as Map)['sign'] as String,
+      ],
+      _signBefore = [
+        for (final m in (j['mark_types'] as List))
+          (m as Map)['side'] == 'before',
+      ],
+      version = (j['counting'] as Map?)?['system'] == null
+          ? 'unknown'
+          : '${(j['mushaf'] as Map)['key']} ${j['format_version']} (generated ${j['generated']})',
+      surahs = [
+        for (final s in (j['surahs'] as List))
+          SurahInfo(
+            s['number'],
+            s['name_ar'],
+            s['name_en'],
+            s['revelation'] == 'makki',
+            s['ayah_count'],
+            s['first_ayah'],
+            s['has_basmalah'] == true,
+          ),
+      ] {
     for (final m in (j['marks'] as List)) {
       (_marksAt[m[0] as int] ??= []).add(m[1] as int);
     }
@@ -130,9 +129,9 @@ class QuranData {
   }
 
   AyahRef refOf(int index) => AyahRef(
-        _ayahSurah[index],
-        index - surahs[_ayahSurah[index] - 1].firstAyahIndex + 1,
-      );
+    _ayahSurah[index],
+    index - surahs[_ayahSurah[index] - 1].firstAyahIndex + 1,
+  );
 
   String _wordWithMarks(int w) {
     var t = _words[w];
@@ -237,8 +236,9 @@ class QuranData {
         if (s.hasBasmalah && s.number != 1) {
           items.add(
             Basmalah(
-              [for (var b = 0; b < _ayahEndWord(0); b++) _wordWithMarks(b)]
-                  .join(' '),
+              [
+                for (var b = 0; b < _ayahEndWord(0); b++) _wordWithMarks(b),
+              ].join(' '),
             ),
           );
         }
@@ -286,10 +286,9 @@ class QuranData {
 
   /// Ayat whose folded text contains the folded query (word-sequence match).
   List<SearchHit> search(String query, {int limit = 100}) {
-    final q = fold(query.trim())
-        .split(RegExp(r'\s+'))
-        .where((e) => e.isNotEmpty)
-        .toList();
+    final q = fold(
+      query.trim(),
+    ).split(RegExp(r'\s+')).where((e) => e.isNotEmpty).toList();
     if (q.isEmpty) return const [];
     final hits = <SearchHit>[];
     for (var a = 0; a < _ayahStarts.length && hits.length < limit; a++) {

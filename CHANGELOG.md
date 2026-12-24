@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.0+3
+- Style: `dart format` applied with the package language version (3.12); formatting-only change.
+
 ## 0.1.0+2
 - Fix: `zad_core` package name and test dependency (`test`, `lints` declared); root analysis excludes `packages/**` (analysed by its own CI job).
 - Fix: replace test matchers that do not exist in `package:test`.

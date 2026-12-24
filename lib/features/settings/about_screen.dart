@@ -31,8 +31,10 @@ class AboutScreen extends StatelessWidget {
           Center(
             child: Text(
               'زاد • ZAD',
-              style: Theme.of(context).textTheme.headlineMedium
-                  ?.copyWith(color: ZColors.gold, fontWeight: FontWeight.w700),
+              style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                color: ZColors.gold,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ),
           Center(

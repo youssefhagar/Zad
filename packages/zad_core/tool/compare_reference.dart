@@ -43,12 +43,13 @@ void main(List<String> args) {
   final q = jsonDecode(File(args[1]).readAsStringSync()) as List;
   var qmax = 0.0;
   for (final r in q) {
-    final d = (qiblaBearing(
-              (r['la'] as num).toDouble(),
-              (r['lo'] as num).toDouble(),
-            ) -
-            (r['b'] as num))
-        .abs();
+    final d =
+        (qiblaBearing(
+                  (r['la'] as num).toDouble(),
+                  (r['lo'] as num).toDouble(),
+                ) -
+                (r['b'] as num))
+            .abs();
     if (d > qmax) qmax = d;
   }
   print('qibla rows=${q.length} maxDiffDeg=$qmax');

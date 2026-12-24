@@ -84,8 +84,10 @@ class _QiblaBodyState extends State<_QiblaBody> {
         Center(
           child: Text(
             '${f.digits(widget.bearing.toStringAsFixed(1))}°',
-            style: Theme.of(context).textTheme.displaySmall
-                ?.copyWith(color: cs.primary, fontWeight: FontWeight.w700),
+            style: Theme.of(context).textTheme.displaySmall?.copyWith(
+              color: cs.primary,
+              fontWeight: FontWeight.w700,
+            ),
           ),
         ),
         Center(

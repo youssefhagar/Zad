@@ -138,19 +138,19 @@ class TasbeehSession {
   final String day, dhikr;
   final int count, target;
   Map<String, dynamic> toJson() => {
-        'd': day,
-        'z': dhikr,
-        'c': count,
-        't': target,
-      };
+    'd': day,
+    'z': dhikr,
+    'c': count,
+    't': target,
+  };
 }
 
 class TasbeehRepo extends Repo {
   TasbeehRepo(super.store);
   List<TasbeehSession> sessions() => [
-        for (final s in list('tasbeeh'))
-          TasbeehSession(s['d'], s['z'], s['c'], s['t']),
-      ];
+    for (final s in list('tasbeeh'))
+      TasbeehSession(s['d'], s['z'], s['c'], s['t']),
+  ];
   Future<void> saveSession(
     DateTime day,
     String dhikr,
@@ -173,8 +173,8 @@ enum FastKind { voluntary, ramadan, makeup }
 class FastingRepo extends Repo {
   FastingRepo(super.store);
   Map<String, String> records() => {
-        for (final e in map('fasting.days').entries) e.key: e.value as String,
-      };
+    for (final e in map('fasting.days').entries) e.key: e.value as String,
+  };
   FastKind? kindOn(DateTime day) {
     final v = records()[dayKey(day)];
     return v == null ? null : FastKind.values.byName(v);
@@ -259,9 +259,9 @@ class WorshipRepo extends Repo {
   }
 
   Set<String> doneOn(DateTime day) => {
-        for (final x in (map('worship.done')[dayKey(day)] as List? ?? const []))
-          x as String,
-      };
+    for (final x in (map('worship.done')[dayKey(day)] as List? ?? const []))
+      x as String,
+  };
 
   Future<void> toggle(String id, DateTime day) async {
     final m = map('worship.done');
@@ -278,10 +278,10 @@ class WorshipRepo extends Repo {
       for (var i = days - 1; i >= 0; i--)
         ids.isEmpty
             ? 0.0
-            : doneOn(DateTime(end.year, end.month, end.day - i))
-                    .where(ids.contains)
-                    .length /
-                ids.length,
+            : doneOn(
+                    DateTime(end.year, end.month, end.day - i),
+                  ).where(ids.contains).length /
+                  ids.length,
     ];
   }
 }
@@ -303,13 +303,13 @@ class SettingsRepo extends Repo {
 
   /// Every ZAD key as one JSON document (backup and export are the same file).
   String exportJson() => jsonEncode({
-        'format': 'zad-backup',
-        'schema': schemaVersion,
-        'data': {
-          for (final k in store.keys.where((k) => k.startsWith(_prefix)))
-            k: store.read(k),
-        },
-      });
+    'format': 'zad-backup',
+    'schema': schemaVersion,
+    'data': {
+      for (final k in store.keys.where((k) => k.startsWith(_prefix)))
+        k: store.read(k),
+    },
+  });
 
   /// Replaces all ZAD data with a backup. Validates first; throws FormatException
   /// and leaves existing data untouched when the file is not a ZAD backup.

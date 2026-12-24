@@ -9,8 +9,8 @@ String asset(String rel) =>
     File('../../$rel').existsSync() ? '../../$rel' : rel;
 
 QuranData load() => QuranData.fromJson(
-      jsonDecode(File(asset('assets/quran/hafs.json')).readAsStringSync()),
-    );
+  jsonDecode(File(asset('assets/quran/hafs.json')).readAsStringSync()),
+);
 
 void main() {
   final q = load();
@@ -38,25 +38,26 @@ void main() {
     });
 
     test(
-        'pages tile the text: concatenating all pages yields every ayah exactly once, in order',
-        () {
-      var last = -1;
-      var ends = 0;
-      for (var p = 1; p <= QuranData.pageCount; p++) {
-        for (final item in q.page(p)) {
-          if (item is AyahBlock) {
-            for (final run in item.runs) {
-              final idx = q.ayahIndex(run.ref.surah, run.ref.ayah);
-              expect(idx >= last, isTrue, reason: 'order broken on page $p');
-              last = idx;
-              if (run.endsAyah) ends++;
+      'pages tile the text: concatenating all pages yields every ayah exactly once, in order',
+      () {
+        var last = -1;
+        var ends = 0;
+        for (var p = 1; p <= QuranData.pageCount; p++) {
+          for (final item in q.page(p)) {
+            if (item is AyahBlock) {
+              for (final run in item.runs) {
+                final idx = q.ayahIndex(run.ref.surah, run.ref.ayah);
+                expect(idx >= last, isTrue, reason: 'order broken on page $p');
+                last = idx;
+                if (run.endsAyah) ends++;
+              }
             }
           }
         }
-      }
-      expect(ends, 6236);
-      expect(last, 6235);
-    });
+        expect(ends, 6236);
+        expect(last, 6235);
+      },
+    );
 
     test(
       'page text equals ayah text (ayah 2:255 reconstructed from pages)',
@@ -84,18 +85,19 @@ void main() {
     );
 
     test(
-        'first page starts with Al-Fatihah header; page 2 starts with Al-Baqarah and basmalah',
-        () {
-      final p1 = q.page(1);
-      expect(p1.first is SurahHeader, isTrue);
-      expect(
-        p1.whereType<Basmalah>(),
-        isEmpty,
-      ); // ayah 1 of Fatiha is the basmalah itself
-      final p2 = q.page(2);
-      expect((p2.first as SurahHeader).surah.number, 2);
-      expect(p2[1] is Basmalah, isTrue);
-    });
+      'first page starts with Al-Fatihah header; page 2 starts with Al-Baqarah and basmalah',
+      () {
+        final p1 = q.page(1);
+        expect(p1.first is SurahHeader, isTrue);
+        expect(
+          p1.whereType<Basmalah>(),
+          isEmpty,
+        ); // ayah 1 of Fatiha is the basmalah itself
+        final p2 = q.page(2);
+        expect((p2.first as SurahHeader).surah.number, 2);
+        expect(p2[1] is Basmalah, isTrue);
+      },
+    );
 
     test('juz navigation', () {
       expect(q.juzStartPage(1), 1);

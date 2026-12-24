@@ -137,8 +137,9 @@ class SectionTitle extends StatelessWidget {
         Expanded(
           child: Text(
             text,
-            style: Theme.of(context).textTheme.titleMedium
-                ?.copyWith(fontWeight: FontWeight.w700),
+            style: Theme.of(
+              context,
+            ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
           ),
         ),
         if (trailing != null) trailing!,
@@ -320,8 +321,9 @@ class EstimateNote extends StatelessWidget {
             'التاريخ الهجري تقديري (حساب جدولي) وقد يختلف عن إعلان الرؤية الرسمي.',
             'Hijri dates are calculated estimates and may differ from official moon-sighting announcements.',
           ),
-          style: Theme.of(context).textTheme.bodySmall
-              ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
         ),
       ),
     ],

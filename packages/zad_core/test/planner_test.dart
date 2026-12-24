@@ -8,17 +8,16 @@ List<PlannedNotification> plan(
   int days = 14,
   Duration off = const Duration(hours: 2),
   Duration Function(DateTime)? offFn,
-}) =>
-    NotificationPlanner.plan(
-      nowLocal: now ?? DateTime(2026, 12, 9, 8),
-      latitude: 30.0444,
-      longitude: 31.2357,
-      utcOffsetOf: offFn ?? (_) => off,
-      prayerSettings: const PrayerSettings(),
-      config: c,
-      fasting: f ?? const FastingCalendarEngine(),
-      horizonDays: days,
-    );
+}) => NotificationPlanner.plan(
+  nowLocal: now ?? DateTime(2026, 12, 9, 8),
+  latitude: 30.0444,
+  longitude: 31.2357,
+  utcOffsetOf: offFn ?? (_) => off,
+  prayerSettings: const PrayerSettings(),
+  config: c,
+  fasting: f ?? const FastingCalendarEngine(),
+  horizonDays: days,
+);
 
 void main() {
   test('nothing is scheduled by default', () {
@@ -78,35 +77,36 @@ void main() {
   });
 
   test(
-      'whenUtc equals wall clock minus that day\'s offset, including a DST change inside the horizon',
-      () {
-    // offset +2 until 2026-12-10, +3 from 2026-12-11 (a made-up DST jump)
-    Duration off(DateTime d) => d.isBefore(DateTime(2026, 12, 11))
-        ? const Duration(hours: 2)
-        : const Duration(hours: 3);
-    final p = plan(
-      const NotifConfig(
-        enabled: {NotifCategory.custom},
-        custom: [CustomReminder('c', 'x', 12, 0)],
-      ),
-      days: 4,
-      offFn: off,
-    );
-    for (final n in p) {
-      expect(
-        n.whenUtc,
-        DateTime.utc(
-          n.whenLocal.year,
-          n.whenLocal.month,
-          n.whenLocal.day,
-          12,
-        ).subtract(
-          off(DateTime(n.whenLocal.year, n.whenLocal.month, n.whenLocal.day)),
+    'whenUtc equals wall clock minus that day\'s offset, including a DST change inside the horizon',
+    () {
+      // offset +2 until 2026-12-10, +3 from 2026-12-11 (a made-up DST jump)
+      Duration off(DateTime d) => d.isBefore(DateTime(2026, 12, 11))
+          ? const Duration(hours: 2)
+          : const Duration(hours: 3);
+      final p = plan(
+        const NotifConfig(
+          enabled: {NotifCategory.custom},
+          custom: [CustomReminder('c', 'x', 12, 0)],
         ),
+        days: 4,
+        offFn: off,
       );
-    }
-    expect(p.map((n) => n.whenUtc.hour).toSet(), {10, 9});
-  });
+      for (final n in p) {
+        expect(
+          n.whenUtc,
+          DateTime.utc(
+            n.whenLocal.year,
+            n.whenLocal.month,
+            n.whenLocal.day,
+            12,
+          ).subtract(
+            off(DateTime(n.whenLocal.year, n.whenLocal.month, n.whenLocal.day)),
+          ),
+        );
+      }
+      expect(p.map((n) => n.whenUtc.hour).toSet(), {10, 9});
+    },
+  );
 
   test('ids are stable and unique, so rescheduling cannot duplicate', () {
     const c = NotifConfig(
@@ -122,37 +122,39 @@ void main() {
   });
 
   test(
-      'fasting reminder is sent the evening before Monday/Thursday and never before a prohibited day',
-      () {
-    final f = plan(
-      const NotifConfig(enabled: {NotifCategory.fasting}),
-      days: 400,
-    );
-    for (final n in f) {
-      final fastDay = DateTime(
-        n.whenLocal.year,
-        n.whenLocal.month,
-        n.whenLocal.day + 1,
+    'fasting reminder is sent the evening before Monday/Thursday and never before a prohibited day',
+    () {
+      final f = plan(
+        const NotifConfig(enabled: {NotifCategory.fasting}),
+        days: 400,
       );
-      final e = const FastingCalendarEngine().evaluate(fastDay);
-      expect(e.isProhibited, isFalse, reason: '$fastDay');
-      expect(e.shouldRemindVoluntary, isTrue);
-    }
-    expect(f, isNotEmpty);
-  });
+      for (final n in f) {
+        final fastDay = DateTime(
+          n.whenLocal.year,
+          n.whenLocal.month,
+          n.whenLocal.day + 1,
+        );
+        final e = const FastingCalendarEngine().evaluate(fastDay);
+        expect(e.isProhibited, isFalse, reason: '$fastDay');
+        expect(e.shouldRemindVoluntary, isTrue);
+      }
+      expect(f, isNotEmpty);
+    },
+  );
 
   test(
-      'suhoor and iftar are only planned for fasting days and use calculated times',
-      () {
-    final p = plan(
-      const NotifConfig(enabled: {NotifCategory.suhoor, NotifCategory.iftar}),
-      days: 8,
-    );
-    expect(p, isNotEmpty);
-    for (final n in p) {
-      expect(n.body.contains('حسب الحساب'), isTrue);
-    }
-  });
+    'suhoor and iftar are only planned for fasting days and use calculated times',
+    () {
+      final p = plan(
+        const NotifConfig(enabled: {NotifCategory.suhoor, NotifCategory.iftar}),
+        days: 8,
+      );
+      expect(p, isNotEmpty);
+      for (final n in p) {
+        expect(n.body.contains('حسب الحساب'), isTrue);
+      }
+    },
+  );
 
   test('Ramadan produces no voluntary-fasting reminder', () {
     final p = plan(
