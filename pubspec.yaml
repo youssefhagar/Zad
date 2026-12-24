@@ -1,0 +1,43 @@
+name: zad
+description: "ZAD (زاد) - a free, offline-first Islamic companion."
+publish_to: none
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.12.0
+  flutter: ">=3.44.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  zad_core:
+    path: packages/zad_core
+  shared_preferences: ^2.5.0
+  flutter_local_notifications: ^23.0.4
+  timezone: ^0.11.0
+  geolocator: ^14.2.0
+  flutter_compass: ^0.8.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/quran/hafs.json
+    - assets/adhkar/adhkar.json
+  fonts:
+    - family: Cairo
+      fonts:
+        - asset: assets/fonts/Cairo_400Regular.ttf
+        - asset: assets/fonts/Cairo_700Bold.ttf
+          weight: 700
+    - family: KFGQPCHafs
+      fonts:
+        - asset: assets/fonts/UthmanicHafs-v-3.0.ttf

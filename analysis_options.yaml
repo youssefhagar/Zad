@@ -1,0 +1,12 @@
+include: package:flutter_lints/flutter.yaml
+analyzer:
+  exclude:
+    # packages/zad_core is analysed by its own CI job (dart analyze) with its own dependencies.
+    - packages/**
+  errors:
+    # package:flutter/material.dart is deprecated in Flutter 3.47+ in favour of
+    # package:material_ui. Migration is tracked in docs/KNOWN_LIMITATIONS.md.
+    deprecated_member_use: ignore
+linter:
+  rules:
+    prefer_single_quotes: false
