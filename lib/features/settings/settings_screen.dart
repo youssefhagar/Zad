@@ -134,7 +134,7 @@ class SettingsScreen extends StatelessWidget {
               await Clipboard.setData(
                 ClipboardData(text: app.settings.exportJson()),
               );
-              if (context.mounted)
+              if (context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     content: Text(
@@ -145,6 +145,7 @@ class SettingsScreen extends StatelessWidget {
                     ),
                   ),
                 );
+              }
             },
           ),
           ListTile(
@@ -238,10 +239,11 @@ class SettingsScreen extends StatelessWidget {
     );
     if (!ok) return;
     await app.eraseAll();
-    if (context.mounted)
+    if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(context.tr('تم مسح البيانات', 'Data erased'))),
       );
+    }
   }
 }
 

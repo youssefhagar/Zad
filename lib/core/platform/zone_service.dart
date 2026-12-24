@@ -11,8 +11,9 @@ class ZoneService {
   }
 
   static Duration offsetAt(String? tzName, DateTime day) {
-    if (tzName == null)
+    if (tzName == null) {
       return DateTime(day.year, day.month, day.day, 12).timeZoneOffset;
+    }
     ensure();
     try {
       final loc = tz.getLocation(tzName);

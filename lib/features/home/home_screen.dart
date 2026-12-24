@@ -223,7 +223,7 @@ class _NextPrayerCard extends StatelessWidget {
     final t = app.timesFor(
       DateTime(app.nowAtPlace.year, app.nowAtPlace.month, app.nowAtPlace.day),
     );
-    if (t == null)
+    if (t == null) {
       return ZCard(
         child: Text(
           context.tr(
@@ -232,6 +232,7 @@ class _NextPrayerCard extends StatelessWidget {
           ),
         ),
       );
+    }
     final nowUtc = DateTime.now().toUtc();
     final next = t.next(nowUtc);
     String title;
@@ -343,8 +344,9 @@ class _TodayCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final msgs = <String>[];
-    if (day.prohibition != null)
+    if (day.prohibition != null) {
       msgs.add(prohibitionText(context, day.prohibition!));
+    }
     for (final o in day.occasions) {
       msgs.add(occasionTitle(context, o));
     }
@@ -419,17 +421,19 @@ class _DailyAyah extends StatelessWidget {
     return FutureBuilder<QuranData>(
       future: app.loadQuran(),
       builder: (context, snap) {
-        if (snap.hasError)
+        if (snap.hasError) {
           return ZCard(
             child: Text(
               context.tr('تعذّر تحميل المصحف', 'Could not load the Quran'),
             ),
           );
+        }
         final q = snap.data;
-        if (q == null)
+        if (q == null) {
           return const ZCard(
             child: SizedBox(height: 60, child: LoadingState()),
           );
+        }
         // Deterministic pick: the same ayah all day, a different one each day.
         final idx =
             (today.difference(DateTime(2000)).inDays * 7919) % q.ayahCount;

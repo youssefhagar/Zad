@@ -100,7 +100,7 @@ class _Reminders extends StatelessWidget {
           if (v &&
               !await app.notifications.areEnabled() &&
               !await app.notifications.requestPermission()) {
-            if (context.mounted)
+            if (context.mounted) {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
                   content: Text(
@@ -111,6 +111,7 @@ class _Reminders extends StatelessWidget {
                   ),
                 ),
               );
+            }
             return;
           }
           if (v && context.mounted) {

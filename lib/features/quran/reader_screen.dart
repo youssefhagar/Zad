@@ -48,7 +48,7 @@ class _ReaderScreenState extends State<ReaderScreen> {
       child: FutureBuilder<QuranData>(
         future: _future,
         builder: (context, snap) {
-          if (snap.hasError)
+          if (snap.hasError) {
             return Scaffold(
               appBar: AppBar(),
               body: ErrorState(
@@ -57,9 +57,11 @@ class _ReaderScreenState extends State<ReaderScreen> {
                     setState(() => _future = context.app.loadQuran()),
               ),
             );
+          }
           final q = snap.data;
-          if (q == null)
+          if (q == null) {
             return Scaffold(appBar: AppBar(), body: const LoadingState());
+          }
           _pc ??= PageController(initialPage: _page - 1);
           final app = context.app;
           final f = context.fmt;
@@ -159,8 +161,9 @@ class _ReaderScreenState extends State<ReaderScreen> {
 
   int _juzOfPage(QuranData q, int page) {
     for (final it in q.page(page)) {
-      if (it is AyahBlock)
+      if (it is AyahBlock) {
         return q.juzOf(it.runs.first.ref.surah, it.runs.first.ref.ayah);
+      }
     }
     return 1;
   }

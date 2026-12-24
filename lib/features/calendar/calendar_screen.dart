@@ -10,66 +10,76 @@ import '../prayer/prayer_names.dart';
 
 /// Named Islamic dates by Hijri month/day (calculated, not announced).
 (String, String, String, String)? islamicEvent(HijriDate h) {
-  if (h.month == 1 && h.day == 1)
+  if (h.month == 1 && h.day == 1) {
     return (
       'رأس السنة الهجرية',
       'Islamic New Year',
       'بداية السنة الهجرية.',
       'First day of the Hijri year.',
     );
-  if (h.month == 1 && h.day == 9)
+  }
+  if (h.month == 1 && h.day == 9) {
     return ('تاسوعاء', "Tasu'a", 'التاسع من محرم.', '9 Muharram.');
-  if (h.month == 1 && h.day == 10)
+  }
+  if (h.month == 1 && h.day == 10) {
     return ('عاشوراء', 'Ashura', 'العاشر من محرم.', '10 Muharram.');
-  if (h.month == 3 && h.day == 12)
+  }
+  if (h.month == 3 && h.day == 12) {
     return (
       '١٢ ربيع الأول',
       '12 Rabi al-awwal',
       'تاريخ يُحيي به بعض الناس ذكرى المولد؛ وفي الاحتفال به خلاف بين العلماء.',
       'Date some mark as the Prophet\'s birthday; scholars differ about commemorating it.',
     );
-  if (h.month == 9 && h.day == 1)
+  }
+  if (h.month == 9 && h.day == 1) {
     return (
       'أول رمضان',
       'First of Ramadan',
       'بداية الصيام الواجب، ويثبت بالرؤية أو إكمال العدة.',
       'Obligatory fasting begins; established by sighting or completing 30 days.',
     );
-  if (h.month == 9 && h.day == 27)
+  }
+  if (h.month == 9 && h.day == 27) {
     return (
       '٢٧ رمضان',
       '27 Ramadan',
       'من الليالي التي يُتحرّى فيها ليلة القدر في العشر الأواخر، ولا يُجزم بتعيينها.',
       'One of the odd nights sought for Laylat al-Qadr in the last ten nights; its exact night is not certain.',
     );
-  if (h.month == 10 && h.day == 1)
+  }
+  if (h.month == 10 && h.day == 1) {
     return (
       'عيد الفطر',
       'Eid al-Fitr',
       'يُحرَّم صيامه.',
       'Fasting is prohibited.',
     );
-  if (h.month == 12 && h.day == 9)
+  }
+  if (h.month == 12 && h.day == 9) {
     return (
       'يوم عرفة',
       'Day of Arafah',
       'التاسع من ذي الحجة.',
       '9 Dhul Hijjah.',
     );
-  if (h.month == 12 && h.day == 10)
+  }
+  if (h.month == 12 && h.day == 10) {
     return (
       'عيد الأضحى',
       'Eid al-Adha',
       'يُحرَّم صيامه.',
       'Fasting is prohibited.',
     );
-  if (h.month == 12 && h.day >= 11 && h.day <= 13)
+  }
+  if (h.month == 12 && h.day >= 11 && h.day <= 13) {
     return (
       'أيام التشريق',
       'Days of Tashreeq',
       'أيام أكل وشرب وذكر لله.',
       'Days of eating, drinking and remembrance of Allah.',
     );
+  }
   return null;
 }
 

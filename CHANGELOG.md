@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.0+4
+- Lint: braces added to all flow-control statements reported by flutter_lints; no behaviour change.
+
 ## 0.1.0+3
 - Style: `dart format` applied with the package language version (3.12); formatting-only change.
 

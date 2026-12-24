@@ -12,15 +12,19 @@ class LocationFix {
 class LocationService {
   Future<(LocationOutcome, LocationFix?)> locateOnce() async {
     try {
-      if (!await Geolocator.isLocationServiceEnabled())
+      if (!await Geolocator.isLocationServiceEnabled()) {
         return (LocationOutcome.serviceOff, null);
+      }
       var perm = await Geolocator.checkPermission();
-      if (perm == LocationPermission.denied)
+      if (perm == LocationPermission.denied) {
         perm = await Geolocator.requestPermission();
-      if (perm == LocationPermission.denied)
+      }
+      if (perm == LocationPermission.denied) {
         return (LocationOutcome.denied, null);
-      if (perm == LocationPermission.deniedForever)
+      }
+      if (perm == LocationPermission.deniedForever) {
         return (LocationOutcome.deniedForever, null);
+      }
       final p = await Geolocator.getCurrentPosition(
         locationSettings: const LocationSettings(
           accuracy: LocationAccuracy.low,

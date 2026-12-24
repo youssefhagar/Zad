@@ -94,8 +94,9 @@ class _WorshipScreenState extends State<WorshipScreen> {
                             context.tr('تعديل الاسم', 'Rename'),
                             initial: h.title,
                           );
-                          if (t != null && t.isNotEmpty)
+                          if (t != null && t.isNotEmpty) {
                             await repo.renameHabit(h.id, t);
+                          }
                         } else {
                           final ok = await showDialog<bool>(
                             context: context,

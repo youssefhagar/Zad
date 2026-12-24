@@ -108,10 +108,11 @@ class Fmt {
   String longDate(DateTime d) => '${weekday(d.weekday)}، ${gregorian(d)}';
 
   String time(DateTime t) {
-    if (use24h)
+    if (use24h) {
       return digits(
         '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}',
       );
+    }
     final h = t.hour % 12 == 0 ? 12 : t.hour % 12;
     final suffix = t.hour < 12 ? (ar ? 'ص' : 'AM') : (ar ? 'م' : 'PM');
     return '${digits(h)}:${digits(t.minute.toString().padLeft(2, '0'))} $suffix';

@@ -112,7 +112,7 @@ class _QiblaBodyState extends State<_QiblaBody> {
           StreamBuilder<CompassReading>(
             stream: _stream,
             builder: (context, snap) {
-              if (snap.hasError)
+              if (snap.hasError) {
                 return _Fallback(
                   bearing: widget.bearing,
                   reason: context.tr(
@@ -120,6 +120,7 @@ class _QiblaBodyState extends State<_QiblaBody> {
                     'Could not read the sensor.',
                   ),
                 );
+              }
               final r = snap.data;
               if (r == null || r.heading == null) {
                 return _Fallback(

@@ -42,7 +42,7 @@ class _NotificationSettingsScreenState
       final ok = await app.notifications.requestPermission();
       await _refresh();
       if (!ok) {
-        if (mounted)
+        if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               content: Text(
@@ -53,6 +53,7 @@ class _NotificationSettingsScreenState
               ),
             ),
           );
+        }
         return;
       }
     }

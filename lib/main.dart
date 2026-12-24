@@ -47,11 +47,12 @@ class _BootstrapState extends State<Bootstrap> {
   @override
   Widget build(BuildContext context) {
     final s = _state;
-    if (s != null && _revealDone)
+    if (s != null && _revealDone) {
       return _Lifecycle(
         state: s,
         child: ZadApp(state: s),
       );
+    }
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: zadTheme(Brightness.dark),

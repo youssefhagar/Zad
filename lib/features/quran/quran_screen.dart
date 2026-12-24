@@ -38,11 +38,12 @@ class _QuranScreenState extends State<QuranScreen> {
           );
         }
         final q = snap.data;
-        if (q == null)
+        if (q == null) {
           return Scaffold(
             appBar: AppBar(title: Text(context.tr('القرآن', 'Quran'))),
             body: const LoadingState(),
           );
+        }
         return DefaultTabController(
           length: 4,
           child: Scaffold(
@@ -242,7 +243,7 @@ class _JuzList extends StatelessWidget {
               style: Theme.of(context).textTheme.labelMedium,
             ),
           ),
-          title: Text(context.tr('الجزء ${f.digits(j)}', 'Juz ${j}')),
+          title: Text(context.tr('الجزء ${f.digits(j)}', 'Juz $j')),
           subtitle: Text(
             '${q.surahs[r.surah - 1].nameAr} ${f.digits(r.ayah)} • ${context.tr('ص', 'p.')} ${f.digits(q.juzStartPage(j))}',
           ),

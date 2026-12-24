@@ -46,15 +46,17 @@ class _TasbeehScreenState extends State<TasbeehScreen> {
     Future.delayed(const Duration(milliseconds: 90), () {
       if (mounted) setState(() => _pulse = false);
     });
-    if (_target > 0 && _count == _target && _haptic)
+    if (_target > 0 && _count == _target && _haptic) {
       HapticFeedback.heavyImpact();
+    }
   }
 
   @override
   void dispose() {
     // Keep what was counted even if the screen is left without resetting.
-    if (_count > 0 && _lastDay != null)
+    if (_count > 0 && _lastDay != null) {
       _repo.saveSession(_lastDay!, _dhikr, _count, _target);
+    }
     super.dispose();
   }
 
